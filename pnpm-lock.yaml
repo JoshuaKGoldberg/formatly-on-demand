@@ -244,8 +244,8 @@ importers:
         specifier: 18.6.0
         version: 18.6.0(eslint@10.16.0(jiti@2.7.0))(typescript@5.9.3)
       eslint-plugin-package-json:
-        specifier: 1.14.0
-        version: 1.14.0(eslint@10.16.0(jiti@2.7.0))
+        specifier: 1.15.0
+        version: 1.15.0(eslint@10.16.0(jiti@2.7.0))
       eslint-plugin-perfectionist:
         specifier: 5.14.0
         version: 5.14.0(eslint@10.16.0(jiti@2.7.0))(typescript@5.9.3)
@@ -2280,8 +2280,8 @@ packages:
       typescript:
         optional: true
 
-  eslint-plugin-package-json@1.14.0:
-    resolution: {integrity: sha512-EF4oCRtyhJz+SQCKOiCfdbButYIraXd19W7/pEVrDCGzRDWv91Kgd7eTbWywhbPd4zOsThbDLOQHe9B1oSjOZA==}
+  eslint-plugin-package-json@1.15.0:
+    resolution: {integrity: sha512-9ZSBk5oso2ikyris4HUZT+dyBUD9r3HlkaW83pOubB4rLPgos+NTTkoh1YC3rs7WP5x/vjGLEC4mficLO34QeQ==}
     engines: {node: ^22.22.2 || >=24.15.0}
     peerDependencies:
       '@eslint/json': '>=1.0.0'
@@ -3278,6 +3278,10 @@ packages:
     peerDependencies:
       quickjs-wasi: ^2.2.0
 
+  package-json-scripts-portability@0.0.4:
+    resolution: {integrity: sha512-uTFLbf4VURfTIfU1Or1iA0DmF+bC5KmwPXK/kRCgGcHc8ctf7tMh4OvHqyHvd1jCEkjbop67J1sZmp+p4iDDnw==}
+    engines: {node: '>=22'}
+
   package-json-validator@1.6.1:
     resolution: {integrity: sha512-eyl3DGFoxdUO0RA1Ym+H11S6P2XWIlA6Sy2PbvslbwFJ14kkz+FgX1Br3MaebrvLY3Q10Iih3PsL3741vsevrA==}
     engines: {node: ^20.19.0 || ^22.12.0 || >=24.0.0}
@@ -3914,6 +3918,10 @@ packages:
 
   verkit@0.4.0:
     resolution: {integrity: sha512-sXMwN6DMHeouPfCxkxWkKAmxphWKEenHYY5H1nIBzU3PmDsmJp6kBXJdshjVdpMZuWCmL9SH7KFRx29AylpP6g==}
+    engines: {node: '>=18.12.0'}
+
+  verkit@0.5.0:
+    resolution: {integrity: sha512-u4J1hr6Y+C/hit34GwL3eIcUf3wngT8TlYUjK7tk0jxydKLAq3sYvifjdTDA6U3KCKRcQCQDGf/srjxfZF3l7g==}
     engines: {node: '>=18.12.0'}
 
   vite@8.2.1:
@@ -6140,7 +6148,7 @@ snapshots:
     optionalDependencies:
       typescript: 5.9.3
 
-  eslint-plugin-package-json@1.14.0(eslint@10.16.0(jiti@2.7.0)):
+  eslint-plugin-package-json@1.15.0(eslint@10.16.0(jiti@2.7.0)):
     dependencies:
       '@altano/repository-tools': 2.1.0
       '@types/estree': 1.0.11
@@ -6151,10 +6159,11 @@ snapshots:
       eslint-fix-utils: 0.4.3(@types/estree@1.0.11)(eslint@10.16.0(jiti@2.7.0))
       eslint-json-compat-utils: 0.2.3(eslint@10.16.0(jiti@2.7.0))(jsonc-eslint-parser@3.3.0)
       jsonc-eslint-parser: 3.3.0
+      package-json-scripts-portability: 0.0.4
       package-json-validator: 1.6.1
-      semver: 7.8.6
       sort-object-keys: 2.1.0
       sort-package-json: 4.0.0
+      verkit: 0.5.0
 
   eslint-plugin-perfectionist@5.14.0(eslint@10.16.0(jiti@2.7.0))(typescript@5.9.3):
     dependencies:
@@ -7378,6 +7387,10 @@ snapshots:
       netmask: 2.1.1
       quickjs-wasi: 2.2.0
 
+  package-json-scripts-portability@0.0.4:
+    dependencies:
+      unbash: 6.0.5
+
   package-json-validator@1.6.1:
     dependencies:
       npm-package-arg: 13.0.2
@@ -7977,6 +7990,8 @@ snapshots:
   verkit@0.3.2: {}
 
   verkit@0.4.0: {}
+
+  verkit@0.5.0: {}
 
   vite@8.2.1(@types/node@26.6.2)(jiti@2.7.0)(yaml@2.9.1):
     dependencies:
