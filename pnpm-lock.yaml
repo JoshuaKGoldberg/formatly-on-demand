@@ -192,8 +192,8 @@ importers:
         specifier: ^9.1.1
         version: 9.1.1
       formatly:
-        specifier: ^0.4.0
-        version: 0.4.0
+        specifier: ^0.12.0
+        version: 0.12.3(@clack/prompts@1.9.0)
     devDependencies:
       '@eslint-community/eslint-plugin-eslint-comments':
         specifier: 4.8.1
@@ -2459,11 +2459,6 @@ packages:
   formatly@0.12.3:
     resolution: {integrity: sha512-jGtjZLVw6OXvfwqxrxYBc+x+CxmOcMT/KjZagmkrYCQTEtQxJPablRqZPFSNq75drNsHsadjb1djIsE9KE705w==}
     engines: {node: ^20.12.0 || >=22}
-    hasBin: true
-
-  formatly@0.4.0:
-    resolution: {integrity: sha512-n7aIcdKlAbGjt0OPa/dPFTp9UPY5qShthNR92iYF6qNEy2QiL4NTXe+/UEN3AUrdrgg9OQFsdKNualSSHUjzKw==}
-    engines: {node: '>=18.3.0'}
     hasBin: true
 
   fsevents@2.3.3:
@@ -6383,10 +6378,6 @@ snapshots:
       zod: 4.6.7
     transitivePeerDependencies:
       - '@clack/prompts'
-
-  formatly@0.4.0:
-    dependencies:
-      fd-package-json: 2.0.0
 
   fsevents@2.3.3:
     optional: true
