@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.1.1](https://github.com/JoshuaKGoldberg/formatly-on-demand/compare/0.1.0...0.1.1) (2026-12-25)
+
+### Bug Fixes
+
+- **deps:** update dependency formatly to ^0.14.0 ([#7](https://github.com/JoshuaKGoldberg/formatly-on-demand/issues/7)) ([3d772a3](https://github.com/JoshuaKGoldberg/formatly-on-demand/commit/3d772a331b291a5d848dcd73840f22ae7890fbef))
+
 ## 0.1.0 (2026-11-25)
 
 ### Features
