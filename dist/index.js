@@ -28926,7 +28926,7 @@ function createGitHub({ owner, repo, token, }) {
 /***/ ((module, __unused_webpack___webpack_exports__, __nccwpck_require__) => {
 
 __nccwpck_require__.a(module, async (__webpack_handle_async_dependencies__, __webpack_async_result__) => { try {
-/* harmony import */ var _actions_core__WEBPACK_IMPORTED_MODULE_0__ = __nccwpck_require__(1609);
+/* harmony import */ var _actions_core__WEBPACK_IMPORTED_MODULE_0__ = __nccwpck_require__(6352);
 /* harmony import */ var _actions_github__WEBPACK_IMPORTED_MODULE_1__ = __nccwpck_require__(9323);
 /* harmony import */ var node_fs_promises__WEBPACK_IMPORTED_MODULE_2__ = __nccwpck_require__(1455);
 /* harmony import */ var node_fs_promises__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__nccwpck_require__.n(node_fs_promises__WEBPACK_IMPORTED_MODULE_2__);
@@ -28936,7 +28936,7 @@ __nccwpck_require__.a(module, async (__webpack_handle_async_dependencies__, __we
 /* harmony import */ var node_path__WEBPACK_IMPORTED_MODULE_4___default = /*#__PURE__*/__nccwpck_require__.n(node_path__WEBPACK_IMPORTED_MODULE_4__);
 /* harmony import */ var _meta_js__WEBPACK_IMPORTED_MODULE_7__ = __nccwpck_require__(4921);
 /* harmony import */ var _modes_apply_js__WEBPACK_IMPORTED_MODULE_6__ = __nccwpck_require__(8390);
-/* harmony import */ var _modes_detect_js__WEBPACK_IMPORTED_MODULE_8__ = __nccwpck_require__(9895);
+/* harmony import */ var _modes_detect_js__WEBPACK_IMPORTED_MODULE_8__ = __nccwpck_require__(9992);
 /* harmony import */ var _modes_offer_js__WEBPACK_IMPORTED_MODULE_9__ = __nccwpck_require__(407);
 /* harmony import */ var _modes_resolve_js__WEBPACK_IMPORTED_MODULE_10__ = __nccwpck_require__(189);
 /* harmony import */ var _createGitHub_js__WEBPACK_IMPORTED_MODULE_5__ = __nccwpck_require__(8002);
@@ -29202,7 +29202,7 @@ function renderBody(status) {
 /* harmony export */   f: () => (/* binding */ findFormatlyComment),
 /* harmony export */   l: () => (/* binding */ upsertComment)
 /* harmony export */ });
-/* harmony import */ var _actions_core__WEBPACK_IMPORTED_MODULE_0__ = __nccwpck_require__(1609);
+/* harmony import */ var _actions_core__WEBPACK_IMPORTED_MODULE_0__ = __nccwpck_require__(6352);
 /* harmony import */ var _markers_js__WEBPACK_IMPORTED_MODULE_1__ = __nccwpck_require__(7930);
 
 
@@ -29225,7 +29225,7 @@ async function upsertComment({ body, github, pullRequestNumber, }) {
 
 /***/ }),
 
-/***/ 6350:
+/***/ 6944:
 /***/ ((__unused_webpack_module, __webpack_exports__, __nccwpck_require__) => {
 
 
@@ -29242,14 +29242,14 @@ __nccwpck_require__.d(__webpack_exports__, {
 
 // UNUSED EXPORTS: getHeadSha
 
-;// CONCATENATED MODULE: external "node:child_process"
-const external_node_child_process_namespaceObject = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("node:child_process");
+// EXTERNAL MODULE: external "node:child_process"
+var external_node_child_process_ = __nccwpck_require__(1421);
 // EXTERNAL MODULE: external "node:util"
 var external_node_util_ = __nccwpck_require__(7975);
 ;// CONCATENATED MODULE: ./src/git/runGit.ts
 
 
-const execFileAsync = (0,external_node_util_.promisify)(external_node_child_process_namespaceObject.execFile);
+const execFileAsync = (0,external_node_util_.promisify)(external_node_child_process_.execFile);
 const maxBuffer = 1024 * 1024 * 64;
 async function runGit(args, { cwd }) {
     const { stdout } = await execFileAsync("git", args, { cwd, maxBuffer });
@@ -29416,8 +29416,8 @@ __nccwpck_require__.d(__webpack_exports__, {
   B: () => (/* binding */ apply)
 });
 
-// EXTERNAL MODULE: ./node_modules/.pnpm/@actions+core@3.0.1/node_modules/@actions/core/lib/core.js + 16 modules
-var core = __nccwpck_require__(1609);
+// EXTERNAL MODULE: ./node_modules/.pnpm/@actions+core@3.0.1/node_modules/@actions/core/lib/core.js + 17 modules
+var core = __nccwpck_require__(6352);
 // EXTERNAL MODULE: external "node:fs/promises"
 var promises_ = __nccwpck_require__(1455);
 var promises_default = /*#__PURE__*/__nccwpck_require__.n(promises_);
@@ -29425,8 +29425,8 @@ var promises_default = /*#__PURE__*/__nccwpck_require__.n(promises_);
 var renderStatus = __nccwpck_require__(2835);
 // EXTERNAL MODULE: ./src/comments/upsertComment.ts
 var upsertComment = __nccwpck_require__(1861);
-// EXTERNAL MODULE: ./src/git/repository.ts + 2 modules
-var repository = __nccwpck_require__(6350);
+// EXTERNAL MODULE: ./src/git/repository.ts + 1 modules
+var repository = __nccwpck_require__(6944);
 // EXTERNAL MODULE: ./src/paths.ts
 var paths = __nccwpck_require__(3094);
 ;// CONCATENATED MODULE: ./src/patches/validatePatch.ts
@@ -29614,124 +29614,1638 @@ async function readPatch(patchPath) {
 
 /***/ }),
 
-/***/ 9895:
+/***/ 9992:
 /***/ ((__unused_webpack_module, __webpack_exports__, __nccwpck_require__) => {
 
 
 // EXPORTS
 __nccwpck_require__.d(__webpack_exports__, {
-  o: () => (/* binding */ detect)
+  o: () => (/* binding */ detect_detect)
 });
 
-// EXTERNAL MODULE: ./node_modules/.pnpm/@actions+core@3.0.1/node_modules/@actions/core/lib/core.js + 16 modules
-var core = __nccwpck_require__(1609);
-// EXTERNAL MODULE: external "child_process"
-var external_child_process_ = __nccwpck_require__(5317);
-;// CONCATENATED MODULE: ./node_modules/.pnpm/formatly@0.4.0/node_modules/formatly/lib/formatters/runFormatterCommand.js
-
-async function runFormatterCommand(runner, { cwd, patterns }) {
-  const [baseCommand, ...args] = runner.split(" ");
-  return await new Promise((resolve, reject) => {
-    const child = (0,external_child_process_.spawn)(baseCommand, [...args, ...patterns], { cwd });
-    child.on("error", reject);
-    child.on("exit", (code, signal) => {
-      resolve({
-        code,
-        runner: "child_process",
-        signal
-      });
-    });
-  });
+// EXTERNAL MODULE: ./node_modules/.pnpm/@actions+core@3.0.1/node_modules/@actions/core/lib/core.js + 17 modules
+var core = __nccwpck_require__(6352);
+;// CONCATENATED MODULE: ./node_modules/.pnpm/formatly@0.14.0/node_modules/formatly/dist/formatters/limitConcurrency.js
+// src/formatters/limitConcurrency.ts
+function limitConcurrency(task, maximum) {
+	const waiting = [];
+	let running = 0;
+	return async (...args) => {
+		if (running < maximum) running += 1;
+		else await new Promise((resolve) => waiting.push(resolve));
+		try {
+			return await task(...args);
+		} finally {
+			const next = waiting.shift();
+			if (next) next();
+			else running -= 1;
+		}
+	};
 }
 
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/formatly@0.4.0/node_modules/formatly/lib/formatters/createRunCommand.js
+// EXTERNAL MODULE: external "node:child_process"
+var external_node_child_process_ = __nccwpck_require__(1421);
+;// CONCATENATED MODULE: external "node:process"
+const external_node_process_namespaceObject = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("node:process");
+// EXTERNAL MODULE: external "node:path"
+var external_node_path_ = __nccwpck_require__(6760);
+var external_node_path_default = /*#__PURE__*/__nccwpck_require__.n(external_node_path_);
+// EXTERNAL MODULE: external "node:url"
+var external_node_url_ = __nccwpck_require__(3136);
+;// CONCATENATED MODULE: external "node:stream/promises"
+const promises_namespaceObject = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("node:stream/promises");
+// EXTERNAL MODULE: external "node:stream"
+var external_node_stream_ = __nccwpck_require__(7075);
+;// CONCATENATED MODULE: external "node:readline"
+const external_node_readline_namespaceObject = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("node:readline");
+;// CONCATENATED MODULE: external "node:fs"
+const external_node_fs_namespaceObject = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("node:fs");
+;// CONCATENATED MODULE: ./node_modules/.pnpm/tinyexec@1.3.1/node_modules/tinyexec/dist/main.mjs
 
-function createRunCommand(runner) {
-  return async (options) => await runFormatterCommand(runner, options);
+
+
+
+
+
+
+
+//#region src/env.ts
+const isPathLikePattern = /^path$/i;
+const defaultEnvPathInfo = {
+	key: "PATH",
+	value: ""
+};
+function getPathFromEnv(env) {
+	for (const key in env) {
+		if (!Object.prototype.hasOwnProperty.call(env, key) || !isPathLikePattern.test(key)) continue;
+		const value = env[key];
+		if (!value) return defaultEnvPathInfo;
+		return {
+			key,
+			value
+		};
+	}
+	return defaultEnvPathInfo;
+}
+function addNodeBinToPath(cwd, path) {
+	const parts = path.value.split(external_node_path_.delimiter);
+	const nodeBinPaths = [];
+	let currentPath = typeof cwd === "string" ? cwd : (0,external_node_url_.fileURLToPath)(cwd, { windows: false });
+	let lastPath;
+	do {
+		nodeBinPaths.push((0,external_node_path_.resolve)(currentPath, "node_modules", ".bin"));
+		lastPath = currentPath;
+		currentPath = (0,external_node_path_.dirname)(currentPath);
+	} while (currentPath !== lastPath);
+	nodeBinPaths.push((0,external_node_path_.dirname)(process.execPath));
+	const newPath = nodeBinPaths.concat(parts).join(external_node_path_.delimiter);
+	return {
+		key: path.key,
+		value: newPath
+	};
+}
+function computeEnv(cwd, env, nodePath = true) {
+	const envWithDefault = {
+		...process.env,
+		...env
+	};
+	if (!nodePath) return envWithDefault;
+	const envPathInfo = addNodeBinToPath(cwd, getPathFromEnv(envWithDefault));
+	envWithDefault[envPathInfo.key] = envPathInfo.value;
+	return envWithDefault;
+}
+//#endregion
+//#region src/stream.ts
+const combineStreams = (streams) => {
+	let streamCount = streams.length;
+	const combined = new external_node_stream_.PassThrough();
+	const maybeEmitEnd = () => {
+		if (--streamCount === 0) combined.end();
+	};
+	for (const stream of streams) (0,promises_namespaceObject.pipeline)(stream, combined, { end: false }).then(maybeEmitEnd).catch(maybeEmitEnd);
+	return combined;
+};
+//#endregion
+//#region src/normalize.ts
+const metaCharsRegExp = /([()\][%!^"`<>&|;, *?])/g;
+const shebangRegExp = /^#!\s*(.+)/;
+const isWindowsExecutableRegExp = /\.(?:com|exe)$/i;
+const isNodeModulesCmdRegExp = /node_modules[\\/]\.bin[\\/][^\\/]+\.cmd$/i;
+const isWindows = process.platform === "win32";
+const defaultPathExt = [
+	".EXE",
+	".CMD",
+	".BAT",
+	".COM"
+];
+const noPathExt = [""];
+/**
+* Normalizes the command and arguments to work cross-platform.
+* On Windows, this basically handles things like shebangs, calling
+* `node_modules/.bin` commands, and escaping meta characters.
+* On other platforms, it just returns the command and arguments as-is.
+*/
+function normalizeSpawnCommand(command, args = [], options = {}) {
+	if (options.shell === true || !isWindows) return {
+		command,
+		args,
+		options
+	};
+	let file = resolveCommand(command, options);
+	let shebang = null;
+	if (file !== null) {
+		const size = 150;
+		const buffer = Buffer.alloc(size);
+		let fd = null;
+		try {
+			fd = (0,external_node_fs_namespaceObject.openSync)(file, "r");
+			(0,external_node_fs_namespaceObject.readSync)(fd, buffer, 0, size, 0);
+		} catch {} finally {
+			if (fd !== null) (0,external_node_fs_namespaceObject.closeSync)(fd);
+		}
+		const match = buffer.toString().match(shebangRegExp);
+		if (match !== null) {
+			const line = match[1].trim();
+			const separatorIndex = line.indexOf(" ");
+			const path = separatorIndex !== -1 ? line.slice(0, separatorIndex) : line;
+			const argument = separatorIndex !== -1 ? line.slice(separatorIndex + 1) : "";
+			const binary = (0,external_node_path_.basename)(path);
+			shebang = binary === "env" ? argument || null : binary;
+		}
+	}
+	if (shebang !== null && file !== null) {
+		args = [file, ...args];
+		command = shebang;
+		file = resolveCommand(command, options);
+	}
+	if (file === null || !isWindowsExecutableRegExp.test(file)) {
+		const needsDoubleEscapeMetaChars = file !== null && isNodeModulesCmdRegExp.test(file);
+		command = (0,external_node_path_.normalize)(command);
+		command = command.replace(metaCharsRegExp, "^$1");
+		args = args.map((arg) => {
+			arg = arg.replace(/(?=(\\+?)?)\1"/g, "$1$1\\\"");
+			arg = arg.replace(/(?=(\\+?)?)\1$/, "$1$1");
+			arg = `"${arg}"`;
+			arg = arg.replace(metaCharsRegExp, "^$1");
+			if (needsDoubleEscapeMetaChars) arg = arg.replace(metaCharsRegExp, "^$1");
+			return arg;
+		});
+		args = [
+			"/d",
+			"/s",
+			"/c",
+			`"${[command, ...args].join(" ")}"`
+		];
+		command = options.env?.comspec ?? "cmd.exe";
+		options = {
+			...options,
+			windowsVerbatimArguments: true
+		};
+	}
+	return {
+		command,
+		args,
+		options
+	};
+}
+/**
+* Resolves the command to an absolute path if possible.
+* Handles things like traversing PATH and adding extensions from PATHEXT
+*/
+function resolveCommand(command, options) {
+	const cwd$3 = (options.cwd ?? (0,external_node_process_namespaceObject.cwd)()).toString();
+	const env = options.env ?? process.env;
+	const PATH = getPathFromEnv(env).value;
+	const pathEnv = command.includes("/") || command.includes("\\") ? [""] : [cwd$3, ...PATH.split(external_node_path_.delimiter)];
+	let pathExt = env.PATHEXT ? env.PATHEXT.split(external_node_path_.delimiter) : defaultPathExt;
+	if (command.includes(".") && pathExt[0] !== "") pathExt = ["", ...pathExt];
+	for (const extensions of [pathExt, noPathExt]) for (const path of pathEnv) {
+		const unquoted = path.startsWith("\"") && path.endsWith("\"") && path.length > 1 ? path.slice(1, -1) : path;
+		const dest = (0,external_node_path_.resolve)(cwd$3, unquoted, command);
+		for (const ext of extensions) {
+			const destWithExt = dest + ext;
+			try {
+				if ((0,external_node_fs_namespaceObject.statSync)(destWithExt).isFile()) return destWithExt;
+			} catch {}
+		}
+	}
+	return null;
+}
+//#endregion
+//#region src/non-zero-exit-error.ts
+var NonZeroExitError = class extends Error {
+	result;
+	output;
+	exitCode;
+	get signalCode() {
+		return this.result.signalCode;
+	}
+	constructor(result, output, command, args) {
+		let target = "The process";
+		if (command) target = `The command \`${args?.length ? `${command} ${args.map((a) => /[ "'`()]/.test(a) ? JSON.stringify(a) : a).join(" ")}` : command}\``;
+		const exitCode = result.exitCode ?? 1;
+		super(result.signalCode !== null ? `${target} was killed by the signal ${result.signalCode}` : `${target} exited with a non-zero status (${exitCode})`);
+		this.result = result;
+		this.output = output;
+		this.exitCode = exitCode;
+		Object.defineProperty(this, "result", {
+			enumerable: false,
+			writable: false,
+			configurable: false
+		});
+	}
+};
+//#endregion
+//#region src/main.ts
+const LINE_SEPARATOR_REGEX = /\r?\n/;
+const defaultOptions = {
+	timeout: void 0,
+	persist: false
+};
+const defaultSyncOptions = { timeout: void 0 };
+const defaultNodeOptions = { windowsHide: true };
+function combineSignals(signals) {
+	const controller = new AbortController();
+	for (const signal of signals) {
+		if (signal.aborted) {
+			controller.abort();
+			return signal;
+		}
+		const onAbort = () => {
+			controller.abort(signal.reason);
+		};
+		signal.addEventListener("abort", onAbort, { signal: controller.signal });
+	}
+	return controller.signal;
+}
+async function readStream(stream) {
+	let output = "";
+	try {
+		for await (const chunk of stream) output += chunk.toString();
+	} catch {}
+	return output;
+}
+var ExecProcess = class {
+	_process;
+	_aborted = false;
+	_options;
+	_command;
+	_args;
+	_resolveClose;
+	_processClosed;
+	_thrownError;
+	get process() {
+		return this._process;
+	}
+	get pid() {
+		return this._process?.pid;
+	}
+	get exitCode() {
+		if (this._process && this._process.exitCode !== null) return this._process.exitCode;
+	}
+	get signalCode() {
+		return this._process?.signalCode ?? null;
+	}
+	constructor(command, args, options) {
+		this._options = {
+			...defaultOptions,
+			...options
+		};
+		this._command = command;
+		this._args = args ?? [];
+		this._processClosed = new Promise((resolve) => {
+			this._resolveClose = resolve;
+		});
+	}
+	kill(signal) {
+		return this._process?.kill(signal) === true;
+	}
+	get aborted() {
+		return this._aborted;
+	}
+	get killed() {
+		return this._process?.killed === true;
+	}
+	pipe(command, args, options) {
+		return exec(command, args, {
+			...options,
+			stdin: this
+		});
+	}
+	async *[Symbol.asyncIterator]() {
+		const proc = this._process;
+		if (!proc) return;
+		const streams = [];
+		if (this._streamErr) streams.push(this._streamErr);
+		if (this._streamOut) streams.push(this._streamOut);
+		const streamCombined = combineStreams(streams);
+		const rl = external_node_readline_namespaceObject.createInterface({ input: streamCombined });
+		for await (const chunk of rl) yield chunk.toString();
+		await this._processClosed;
+		proc.removeAllListeners();
+		if (this._thrownError) throw this._thrownError;
+		if (this._options?.throwOnError && (this.exitCode !== 0 && this.exitCode !== void 0 || this.signalCode !== null)) throw new NonZeroExitError(this, void 0, this._command, this._args);
+	}
+	async _waitForOutput() {
+		const proc = this._process;
+		if (!proc) throw new Error("No process was started");
+		const [stdout, stderr] = await Promise.all([this._streamOut ? readStream(this._streamOut) : "", this._streamErr ? readStream(this._streamErr) : ""]);
+		await this._processClosed;
+		const { stdin } = this._options;
+		if (stdin && typeof stdin !== "string") await stdin;
+		proc.removeAllListeners();
+		if (this._thrownError) throw this._thrownError;
+		const result = {
+			stderr,
+			stdout,
+			exitCode: this.exitCode
+		};
+		if (this._options.throwOnError && (this.exitCode !== 0 && this.exitCode !== void 0 || this.signalCode !== null)) throw new NonZeroExitError(this, result, this._command, this._args);
+		return result;
+	}
+	then(onfulfilled, onrejected) {
+		return this._waitForOutput().then(onfulfilled, onrejected);
+	}
+	_streamOut;
+	_streamErr;
+	spawn() {
+		const options = this._options;
+		const nodeOptions = {
+			...defaultNodeOptions,
+			...options.nodeOptions
+		};
+		const cwd$1 = nodeOptions?.cwd ?? (0,external_node_process_namespaceObject.cwd)();
+		const signals = [];
+		this._resetState();
+		if (options.timeout !== void 0) signals.push(AbortSignal.timeout(options.timeout));
+		if (options.signal !== void 0) signals.push(options.signal);
+		if (options.persist === true) nodeOptions.detached = true;
+		if (signals.length > 0) nodeOptions.signal = combineSignals(signals);
+		nodeOptions.env = computeEnv(cwd$1, nodeOptions.env, options.nodePath);
+		const crossResult = normalizeSpawnCommand(this._command, this._args, nodeOptions);
+		const handle = (0,external_node_child_process_.spawn)(crossResult.command, crossResult.args, crossResult.options);
+		if (handle.stderr) this._streamErr = handle.stderr;
+		if (handle.stdout) this._streamOut = handle.stdout;
+		this._process = handle;
+		handle.once("error", this._onError);
+		handle.once("close", this._onClose);
+		if (handle.stdin) {
+			const { stdin } = options;
+			if (typeof stdin === "string") handle.stdin.end(stdin);
+			else stdin?.process?.stdout?.pipe(handle.stdin);
+		}
+	}
+	_resetState() {
+		this._aborted = false;
+		this._processClosed = new Promise((resolve) => {
+			this._resolveClose = resolve;
+		});
+		this._thrownError = void 0;
+	}
+	_onError = (err) => {
+		if (err.name === "AbortError" && (!(err.cause instanceof Error) || err.cause.name !== "TimeoutError")) {
+			this._aborted = true;
+			return;
+		}
+		this._thrownError = err;
+	};
+	_onClose = () => {
+		if (this._resolveClose) this._resolveClose();
+	};
+};
+function xSync(command, args, options) {
+	const opts = {
+		...defaultSyncOptions,
+		...options
+	};
+	const nodeOptions = {
+		...defaultNodeOptions,
+		...opts.nodeOptions
+	};
+	const cwd$2 = nodeOptions?.cwd ?? cwd();
+	if (opts.timeout !== void 0) nodeOptions.timeout = opts.timeout;
+	nodeOptions.env = computeEnv(cwd$2, nodeOptions.env, opts.nodePath);
+	const crossResult = normalizeSpawnCommand(command, args ?? [], nodeOptions);
+	const spawnResult = spawnSync(crossResult.command, crossResult.args, crossResult.options);
+	if (spawnResult.error) throw spawnResult.error;
+	const stdout = spawnResult.stdout?.toString() ?? "";
+	const stderr = spawnResult.stderr?.toString() ?? "";
+	const exitCode = spawnResult.status ?? void 0;
+	const signalCode = spawnResult.signal ?? null;
+	const killed = signalCode !== null;
+	const result = {
+		stdout,
+		stderr,
+		get exitCode() {
+			return exitCode;
+		},
+		get signalCode() {
+			return signalCode;
+		},
+		get pid() {
+			return spawnResult.pid;
+		},
+		get killed() {
+			return killed;
+		},
+		*[Symbol.iterator]() {
+			for (const text of [stdout, stderr]) {
+				if (!text) continue;
+				const lines = text.split(LINE_SEPARATOR_REGEX);
+				if (lines[lines.length - 1] === "") lines.pop();
+				yield* lines;
+			}
+		}
+	};
+	if (opts.throwOnError && (exitCode !== 0 && exitCode !== void 0 || signalCode !== null)) throw new NonZeroExitError(result, {
+		stdout: result.stdout,
+		stderr: result.stderr,
+		exitCode: result.exitCode
+	}, command, args);
+	return result;
+}
+const x = (command, args, userOptions) => {
+	const proc = new ExecProcess(command, args, userOptions);
+	proc.spawn();
+	return proc;
+};
+const exec = x;
+const execSync = (/* unused pure expression or super */ null && (xSync));
+//#endregion
+
+
+;// CONCATENATED MODULE: ./node_modules/.pnpm/formatly@0.14.0/node_modules/formatly/dist/formatters/spawnCommand.js
+
+
+// src/formatters/spawnCommand.ts
+/**
+* Spawns a command the way Node's spawn does, except that Windows commands
+* such as npx that are .cmd shims are run through an escaped cmd.exe call.
+* Node can't spawn those shims directly without a shell.
+* Only spawn's (command, args, options) form is supported.
+* @see https://github.com/JoshuaKGoldberg/formatly/issues/675
+*/
+const spawnCommand = ((command, args, options) => {
+	const normalized = normalizeSpawnCommand(command, args, options);
+	return (0,external_node_child_process_.spawn)(normalized.command, normalized.args, normalized.options);
+});
+
+
+// EXTERNAL MODULE: external "node:fs/promises"
+var promises_ = __nccwpck_require__(1455);
+var external_node_fs_promises_default = /*#__PURE__*/__nccwpck_require__.n(promises_);
+// EXTERNAL MODULE: external "node:os"
+var external_node_os_ = __nccwpck_require__(8161);
+;// CONCATENATED MODULE: ./node_modules/.pnpm/package-manager-detector@1.8.0/node_modules/package-manager-detector/dist/constants.mjs
+const constants_AGENTS = [
+  "npm",
+  "yarn",
+  "yarn@berry",
+  "pnpm",
+  "pnpm@6",
+  "pnpm-rush",
+  "bun",
+  "deno",
+  "nub",
+  "aube"
+];
+const LOCKS = {
+  "aube-lock.yaml": "aube",
+  "aube-workspace.yaml": "aube",
+  "bun.lock": "bun",
+  "bun.lockb": "bun",
+  "deno.lock": "deno",
+  "nub.lock": "nub",
+  "pnpm-lock.yaml": "pnpm",
+  "pnpm-workspace.yaml": "pnpm",
+  "yarn.lock": "yarn",
+  "package-lock.json": "npm",
+  "npm-shrinkwrap.json": "npm"
+};
+const INSTALL_METADATA = {
+  "node_modules/.aube/": "aube",
+  "node_modules/.deno/": "deno",
+  "node_modules/.pnpm/": "pnpm",
+  "node_modules/.yarn-state.yml": "yarn",
+  // yarn v2+ (node-modules)
+  "node_modules/.yarn_integrity": "yarn",
+  // yarn v1
+  "node_modules/.package-lock.json": "npm",
+  ".pnp.cjs": "yarn",
+  // yarn v3+ (pnp)
+  ".pnp.js": "yarn",
+  // yarn v2 (pnp)
+  "bun.lock": "bun",
+  "bun.lockb": "bun"
+};
+const INSTALL_PAGE = {
+  "aube": "https://aube.en.dev/installation",
+  "bun": "https://bun.sh",
+  "deno": "https://deno.com",
+  "pnpm": "https://pnpm.io/installation",
+  "pnpm@6": "https://pnpm.io/6.x/installation",
+  "pnpm-rush": "https://rushjs.io/pages/intro/get_started/",
+  "yarn": "https://classic.yarnpkg.com/en/docs/install",
+  "yarn@berry": "https://yarnpkg.com/getting-started/install",
+  "npm": "https://docs.npmjs.com/cli/configuring-npm/install",
+  "nub": "https://nubjs.com/docs/install"
+};
+
+
+
+;// CONCATENATED MODULE: ./node_modules/.pnpm/package-manager-detector@1.8.0/node_modules/package-manager-detector/dist/detect.mjs
+
+
+
+
+
+async function pathExists(path2, type) {
+  try {
+    const stat = await promises_.stat(path2);
+    return type === "file" ? stat.isFile() : stat.isDirectory();
+  } catch {
+    return false;
+  }
+}
+function getUserAgent() {
+  const userAgent = process.env.npm_config_user_agent;
+  if (!userAgent) {
+    return null;
+  }
+  const name = userAgent.split("/")[0];
+  return AGENTS.includes(name) ? name : null;
+}
+function* lookup(cwd = external_node_process_namespaceObject.cwd()) {
+  let directory = external_node_path_.resolve(cwd);
+  const { root } = external_node_path_.parse(directory);
+  while (directory && directory !== root) {
+    yield directory;
+    directory = external_node_path_.dirname(directory);
+  }
+}
+async function parsePackageJson(filepath, options) {
+  if (!filepath || !await pathExists(filepath, "file"))
+    return null;
+  return await handlePackageManager(filepath, options);
+}
+async function detect(options = {}) {
+  const {
+    cwd,
+    strategies = ["lockfile", "packageManager-field", "devEngines-field"]
+  } = options;
+  let stopDir;
+  if (typeof options.stopDir === "string") {
+    const resolved = external_node_path_.resolve(options.stopDir);
+    stopDir = (dir) => dir === resolved;
+  } else {
+    stopDir = options.stopDir;
+  }
+  for (const directory of lookup(cwd)) {
+    for (const strategy of strategies) {
+      switch (strategy) {
+        case "lockfile": {
+          if (await pathExists(external_node_path_.join(directory, "rush.json"), "file")) {
+            return { name: "pnpm", agent: "pnpm-rush" };
+          }
+          for (const lock of Object.keys(LOCKS)) {
+            if (await pathExists(external_node_path_.join(directory, lock), "file")) {
+              const name = LOCKS[lock];
+              const result = await parsePackageJson(external_node_path_.join(directory, "package.json"), options);
+              if (result)
+                return result;
+              else
+                return { name, agent: name };
+            }
+          }
+          break;
+        }
+        case "packageManager-field":
+        case "devEngines-field": {
+          const result = await parsePackageJson(external_node_path_.join(directory, "package.json"), options);
+          if (result)
+            return result;
+          break;
+        }
+        case "install-metadata": {
+          for (const metadata of Object.keys(INSTALL_METADATA)) {
+            const fileOrDir = metadata.endsWith("/") ? "dir" : "file";
+            if (await pathExists(external_node_path_.join(directory, metadata), fileOrDir)) {
+              const name = INSTALL_METADATA[metadata];
+              const agent = name === "yarn" ? isMetadataYarnClassic(metadata) ? "yarn" : "yarn@berry" : name;
+              return { name, agent };
+            }
+          }
+          break;
+        }
+      }
+    }
+    if (stopDir?.(directory))
+      break;
+  }
+  return null;
+}
+function getNameAndVer(pkg) {
+  const handelVer = (version) => version?.match(/\d+(\.\d+){0,2}/)?.[0] ?? version;
+  if (typeof pkg.packageManager === "string") {
+    const [name, ver] = pkg.packageManager.replace(/^\^/, "").split("@");
+    return { name, ver: handelVer(ver) };
+  }
+  if (typeof pkg.devEngines?.packageManager?.name === "string") {
+    return {
+      name: pkg.devEngines.packageManager.name,
+      ver: handelVer(pkg.devEngines.packageManager.version)
+    };
+  }
+  return void 0;
+}
+async function handlePackageManager(filepath, options) {
+  try {
+    const content = await promises_.readFile(filepath, "utf8");
+    const pkg = options.packageJsonParser ? await options.packageJsonParser(content, filepath) : JSON.parse(content);
+    let agent;
+    const nameAndVer = getNameAndVer(pkg);
+    if (nameAndVer) {
+      const name = nameAndVer.name;
+      const ver = nameAndVer.ver;
+      let version = ver;
+      if (name === "yarn" && ver && Number.parseInt(ver) > 1) {
+        agent = "yarn@berry";
+        version = "berry";
+        return { name, agent, version };
+      } else if (name === "pnpm" && ver && Number.parseInt(ver) < 7) {
+        agent = "pnpm@6";
+        return { name, agent, version };
+      } else if (constants_AGENTS.includes(name)) {
+        agent = name;
+        return { name, agent, version };
+      } else {
+        return options.onUnknown?.(pkg.packageManager) ?? null;
+      }
+    }
+  } catch {
+  }
+  return null;
+}
+function isMetadataYarnClassic(metadataPath) {
+  return metadataPath.endsWith(".yarn_integrity");
+}
+
+
+
+;// CONCATENATED MODULE: ./node_modules/.pnpm/package-manager-detector@1.8.0/node_modules/package-manager-detector/dist/commands.mjs
+function splitRunArgs(args, valueFlags = []) {
+  for (let i = 0; i < args.length; i++) {
+    if (args[i].startsWith("-"))
+      continue;
+    if (i > 0 && valueFlags.includes(args[i - 1]))
+      continue;
+    return { before: args.slice(0, i), script: args[i], after: args.slice(i + 1) };
+  }
+  return { before: args, script: void 0, after: [] };
+}
+function dashDashArg(agent, agentCommand, valueFlags = []) {
+  return (args) => {
+    const { before, script, after } = splitRunArgs(args, valueFlags);
+    if (script === void 0)
+      return [agent, agentCommand, ...before];
+    if (after.length > 0)
+      return [agent, agentCommand, ...before, script, "--", ...after];
+    return [agent, agentCommand, ...before, script];
+  };
+}
+const npm = {
+  "agent": ["npm", 0],
+  "run": dashDashArg("npm", "run", ["-w", "--workspace"]),
+  "install": ["npm", "i", 0],
+  "frozen": ["npm", "ci", 0],
+  "global": ["npm", "i", "-g", 0],
+  "add": ["npm", "i", 0],
+  "upgrade": ["npm", "update", 0],
+  "upgrade-interactive": null,
+  "dedupe": ["npm", "dedupe", 0],
+  "execute": ["npx", 0],
+  "execute-local": ["npx", 0],
+  "uninstall": ["npm", "uninstall", 0],
+  "global_uninstall": ["npm", "uninstall", "-g", 0]
+};
+const yarn = {
+  "agent": ["yarn", 0],
+  "run": ["yarn", "run", 0],
+  "install": ["yarn", "install", 0],
+  "frozen": ["yarn", "install", "--frozen-lockfile", 0],
+  "global": ["yarn", "global", "add", 0],
+  "add": ["yarn", "add", 0],
+  "upgrade": ["yarn", "upgrade", 0],
+  "upgrade-interactive": ["yarn", "upgrade-interactive", 0],
+  "dedupe": null,
+  "execute": ["npx", 0],
+  "execute-local": dashDashArg("yarn", "exec"),
+  "uninstall": ["yarn", "remove", 0],
+  "global_uninstall": ["yarn", "global", "remove", 0]
+};
+const yarnBerry = {
+  ...yarn,
+  "frozen": ["yarn", "install", "--immutable", 0],
+  "upgrade": ["yarn", "up", 0],
+  "upgrade-interactive": ["yarn", "up", "-i", 0],
+  "dedupe": ["yarn", "dedupe", 0],
+  "execute": ["yarn", "dlx", 0],
+  "execute-local": ["yarn", "exec", 0],
+  // Yarn 2+ removed 'global', see https://github.com/yarnpkg/berry/issues/821
+  "global": ["npm", "i", "-g", 0],
+  "global_uninstall": ["npm", "uninstall", "-g", 0]
+};
+function createPnpmCommands(cli) {
+  return {
+    "agent": [cli, 0],
+    "run": [cli, "run", 0],
+    "install": [cli, "i", 0],
+    "frozen": [cli, "i", "--frozen-lockfile", 0],
+    "global": [cli, "add", "-g", 0],
+    "add": [cli, "add", 0],
+    "upgrade": [cli, "update", 0],
+    "upgrade-interactive": [cli, "update", "-i", 0],
+    "dedupe": [cli, "dedupe", 0],
+    "execute": [cli, "dlx", 0],
+    "execute-local": [cli, "exec", 0],
+    "uninstall": [cli, "remove", 0],
+    "global_uninstall": [cli, "remove", "--global", 0]
+  };
+}
+const pnpm = createPnpmCommands("pnpm");
+const pnpmRush = createPnpmCommands("rush-pnpm");
+const bun = {
+  "agent": ["bun", 0],
+  "run": ["bun", "run", 0],
+  "install": ["bun", "install", 0],
+  "frozen": ["bun", "install", "--frozen-lockfile", 0],
+  "global": ["bun", "add", "-g", 0],
+  "add": ["bun", "add", 0],
+  "upgrade": ["bun", "update", 0],
+  "upgrade-interactive": ["bun", "update", "-i", 0],
+  "dedupe": null,
+  "execute": ["bun", "x", 0],
+  "execute-local": ["bun", "x", 0],
+  "uninstall": ["bun", "remove", 0],
+  "global_uninstall": ["bun", "remove", "-g", 0]
+};
+const aube = {
+  "agent": ["aube", 0],
+  "run": ["aube", "run", 0],
+  "install": ["aube", "install", 0],
+  "frozen": ["aube", "install", "--frozen-lockfile", 0],
+  "global": ["aube", "add", "-g", 0],
+  "add": ["aube", "add", 0],
+  "upgrade": ["aube", "update", 0],
+  "upgrade-interactive": ["aube", "update", "-i", 0],
+  "dedupe": ["aube", "dedupe", 0],
+  "execute": ["aube", "dlx", 0],
+  "execute-local": ["aube", "exec", 0],
+  "uninstall": ["aube", "remove", 0],
+  "global_uninstall": ["aube", "remove", "-g", 0]
+};
+const deno = {
+  "agent": ["deno", 0],
+  "run": ["deno", "task", 0],
+  "install": ["deno", "install", 0],
+  "frozen": ["deno", "install", "--frozen", 0],
+  "global": ["deno", "install", "-g", 0],
+  "add": ["deno", "add", 0],
+  "upgrade": ["deno", "outdated", "--update", 0],
+  "upgrade-interactive": ["deno", "outdated", "--update", 0],
+  "dedupe": null,
+  "execute": ["deno", "x", 0],
+  "execute-local": ["deno", "task", "--eval", 0],
+  "uninstall": ["deno", "remove", 0],
+  "global_uninstall": ["deno", "uninstall", "-g", 0]
+};
+const nub = {
+  "agent": ["nub", 0],
+  "run": ["nub", "run", 0],
+  "install": ["nub", "install", 0],
+  "frozen": ["nub", "install", "--frozen-lockfile", 0],
+  "global": ["nub", "add", "-g", 0],
+  "add": ["nub", "add", 0],
+  "upgrade": ["nub", "update", 0],
+  "upgrade-interactive": ["nub", "update", "-i", 0],
+  "dedupe": ["nub", "dedupe", 0],
+  "execute": ["nubx", 0],
+  "execute-local": ["nub", "exec", 0],
+  "uninstall": ["nub", "remove", 0],
+  "global_uninstall": ["nub", "remove", "-g", 0]
+};
+const COMMANDS = {
+  "npm": npm,
+  "yarn": yarn,
+  "yarn@berry": yarnBerry,
+  "pnpm": pnpm,
+  // pnpm v6.x or below
+  "pnpm@6": {
+    ...pnpm,
+    run: dashDashArg("pnpm", "run", ["-F", "--filter"])
+  },
+  "pnpm-rush": pnpmRush,
+  "bun": bun,
+  "aube": aube,
+  "deno": deno,
+  "nub": nub
+};
+function commands_resolveCommand(agent, command, args) {
+  const value = COMMANDS[agent][command];
+  return constructCommand(value, args);
+}
+function constructCommand(value, args) {
+  if (value == null)
+    return null;
+  const list = typeof value === "function" ? value(args) : value.flatMap((v) => {
+    if (typeof v === "number")
+      return args;
+    return [v];
+  });
+  return {
+    command: list[0],
+    args: list.slice(1)
+  };
+}
+
+
+
+;// CONCATENATED MODULE: ./node_modules/.pnpm/formatly@0.14.0/node_modules/formatly/dist/formatters/runFormatterCommand.js
+
+
+
+
+
+
+
+// src/formatters/runFormatterCommand.ts
+/**
+* Agents whose local execute command takes a package name rather than a bin name.
+* npx and bun x map package names to their bins, and download packages that
+* aren't installed, so passing a bin name risks running an unrelated package.
+* Other package managers only execute bins already installed in the project.
+*/
+const agentsExecutingPackageNames = /* @__PURE__ */ new Set(["bun", "npm"]);
+function createOutputError(command, { code, signal, stderr = "" }) {
+	const reason = signal === null ? `exited with code ${String(code)}` : `was terminated by signal ${signal}`;
+	return new Error([`${external_node_path_.basename(command)} ${reason}.`, stderr.trim()].filter(Boolean).join("\n"));
+}
+async function runFormatterCheckCommand({ args, ...check }, { cwd, filePaths }) {
+	return await spawnFormatterCheckCommand(check, {
+		args: args(filePaths),
+		command: check.command
+	}, {
+		cwd,
+		filePaths
+	});
+}
+async function runFormatterCommand({ args, command }, { cwd, dryRun, patterns }) {
+	return await spawnFormatterCommand({
+		args: [...args, ...patterns],
+		command
+	}, cwd, dryRun);
+}
+async function runFormatterTextCommand({ args, command }, { cwd, filePath, text }) {
+	return await spawnFormatterTextCommand({
+		args: args(filePath),
+		command
+	}, cwd, text);
+}
+async function runPackageFormatterCheckCommand({ args, command, packageName, ...check }, { cwd, filePaths }) {
+	return await spawnFormatterCheckCommand(check, await resolvePackageCommand({
+		command,
+		packageName
+	}, args(filePaths), cwd), {
+		cwd,
+		filePaths
+	});
+}
+async function runPackageFormatterCommand({ args, ...source }, { cwd, dryRun, patterns }) {
+	return await spawnFormatterCommand(await resolvePackageCommand(source, [...args, ...patterns], cwd), cwd, dryRun);
+}
+async function runPackageFormatterTextCommand({ args, ...source }, { cwd, filePath, text }) {
+	return await spawnFormatterTextCommand(await resolvePackageCommand(source, args(filePath), cwd), cwd, text);
+}
+/**
+* Finds a bin installed in node_modules/.bin of cwd or any of its parents.
+* Spawning it directly skips the package manager's startup cost.
+* Windows is skipped because its bins are .cmd shims that need a shell.
+* @see https://github.com/JoshuaKGoldberg/formatly/issues/629
+*/
+async function resolvePackageCommand({ command, packageName = command }, args, cwd) {
+	const bin = await findLocalBin(command, cwd);
+	if (bin) return {
+		args,
+		command: bin
+	};
+	const agent = (await detect({ cwd }))?.agent ?? "npm";
+	const executable = agentsExecutingPackageNames.has(agent) ? packageName : command;
+	return commands_resolveCommand(agent, "execute-local", [executable, ...args]) ?? {
+		args: [packageName, ...args],
+		command: "npx"
+	};
+}
+async function findLocalBin(command, cwd) {
+	if (process.platform === "win32") return;
+	let directory = external_node_path_.resolve(cwd);
+	while (true) {
+		const bin = external_node_path_.join(directory, "node_modules", ".bin", command);
+		try {
+			await promises_.access(bin);
+			return bin;
+		} catch {
+			const parent = external_node_path_.dirname(directory);
+			if (parent === directory) return;
+			directory = parent;
+		}
+	}
+}
+/**
+* Formatters may list files by their real paths, so both sides are compared that way.
+*/
+async function resolveRealPaths(filePaths) {
+	return await Promise.all(filePaths.map((filePath) => promises_.realpath(filePath).catch(() => filePath)));
+}
+async function spawnFormatterCheckCommand({ differencesCode = 1, parse, parseFailures }, resolved, { cwd, filePaths }) {
+	const output = await spawnOutput(resolved, cwd);
+	if (output.error) return { error: output.error };
+	if (output.code === 0 || output.code === differencesCode) {
+		const failures = parseFailures?.(output) ?? [];
+		if (failures.length) return { error: createOutputError(resolved.command, {
+			...output,
+			stderr: failures.join("\n")
+		}) };
+		const listed = new Set(await resolveRealPaths(parse(output).map((filePath) => external_node_path_.resolve(cwd, filePath))));
+		const realFilePaths = await resolveRealPaths(filePaths);
+		return { changed: filePaths.filter((_, index) => listed.has(realFilePaths[index])) };
+	}
+	return { error: createOutputError(resolved.command, output) };
+}
+async function spawnFormatterCommand({ args, command }, cwd, dryRun) {
+	if (dryRun) return {
+		args,
+		command,
+		runner: "dry-run"
+	};
+	return await new Promise((resolve, reject) => {
+		const child = spawnCommand(command, args, {
+			cwd,
+			stdio: [
+				"ignore",
+				"ignore",
+				"inherit"
+			]
+		});
+		child.on("error", reject);
+		child.on("exit", (code, signal) => {
+			resolve({
+				code,
+				runner: "child_process",
+				signal
+			});
+		});
+	});
+}
+/**
+* Formatting many files at once would otherwise spawn a process tree per file.
+* @see https://github.com/JoshuaKGoldberg/formatly/issues/628
+*/
+const spawnFormatterTextCommand = limitConcurrency(spawnFormatterTextProcess, external_node_os_.availableParallelism());
+async function spawnOutput({ args, command }, cwd, text = "") {
+	return await new Promise((resolve) => {
+		const child = spawnCommand(command, args, {
+			cwd,
+			stdio: "pipe"
+		});
+		const stderr = [];
+		const stdout = [];
+		child.stderr.on("data", (data) => stderr.push(data));
+		child.stdout.on("data", (data) => stdout.push(data));
+		child.on("error", (error) => {
+			resolve({ error });
+		});
+		child.on("close", (code, signal) => {
+			resolve({
+				code,
+				signal,
+				stderr: Buffer.concat(stderr).toString(),
+				stdout: Buffer.concat(stdout).toString()
+			});
+		});
+		child.stdin.on("error", () => void 0);
+		child.stdin.end(text);
+	});
+}
+async function spawnFormatterTextProcess(resolved, cwd, text) {
+	const output = await spawnOutput(resolved, cwd, text);
+	if (output.error) return { error: output.error };
+	if (output.code === 0) return { formatted: output.stdout };
+	return { error: createOutputError(resolved.command, output) };
+}
+
+
+;// CONCATENATED MODULE: ./node_modules/.pnpm/formatly@0.14.0/node_modules/formatly/dist/formatters/createRunCommand.js
+
+// src/formatters/createRunCommand.ts
+function createCheckCommand(command) {
+	return async (options) => await runFormatterCheckCommand(command, options);
+}
+function createCheckPackageCommand(command) {
+	return async (options) => await runPackageFormatterCheckCommand(command, options);
+}
+function createRunCommand(command) {
+	return async (options) => await runFormatterCommand(command, options);
+}
+function createRunPackageCommand(command) {
+	return async (options) => await runPackageFormatterCommand(command, options);
+}
+
+
+;// CONCATENATED MODULE: ./node_modules/.pnpm/formatly@0.14.0/node_modules/formatly/dist/formatters/wrapSafe.js
+// src/formatters/wrapSafe.ts
+function wrapSafe(task) {
+	try {
+		return task();
+	} catch {
+		return;
+	}
 }
 
 
 ;// CONCATENATED MODULE: external "node:module"
 const external_node_module_namespaceObject = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("node:module");
-// EXTERNAL MODULE: external "node:path"
-var external_node_path_ = __nccwpck_require__(6760);
-var external_node_path_default = /*#__PURE__*/__nccwpck_require__.n(external_node_path_);
-;// CONCATENATED MODULE: ./node_modules/.pnpm/formatly@0.4.0/node_modules/formatly/lib/formatters/wrapSafe.js
-function wrapSafe(task) {
-  try {
-    return task();
-  } catch {
-    return void 0;
-  }
+;// CONCATENATED MODULE: ./node_modules/.pnpm/formatly@0.14.0/node_modules/formatly/dist/formatters/formatTextBiome.js
+
+
+
+
+
+// src/formatters/formatTextBiome.ts
+const biomeConfigFileNames = [
+	"biome.json",
+	"biome.jsonc",
+	".biome.json",
+	".biome.jsonc"
+];
+/**
+* Files whose markup `@biomejs/js-api` drops by default, returning only their
+* formatted script.
+* @see https://github.com/JoshuaKGoldberg/formatly/issues/788
+*/
+const commandOnlyExtensions = /* @__PURE__ */ new Set([
+	".astro",
+	".svelte",
+	".vue"
+]);
+const inProcessFormatters = /* @__PURE__ */ new Map();
+async function createInProcessFormatter(cwd) {
+	const require = (0,external_node_module_namespaceObject.createRequire)(external_node_path_.resolve(cwd, "index.js"));
+	const readVersion = (packageName) => wrapSafe(() => require(`${packageName}/package.json`).version);
+	const biomeVersion = readVersion("@biomejs/biome");
+	if (!biomeVersion || biomeVersion !== readVersion("@biomejs/wasm-nodejs")) return;
+	const api = wrapSafe(() => require("@biomejs/js-api/nodejs"));
+	const config = await findConfiguration(cwd);
+	if (!api || config?.configuration.extends || config?.configuration.root === false || config?.configuration.vcs?.enabled && config.configuration.vcs.useIgnoreFile) return;
+	const directory = config?.directory ?? cwd;
+	const biome = new api.Biome();
+	const { projectKey } = biome.openProject();
+	if (config) biome.applyConfiguration(projectKey, config.configuration);
+	return (filePath, text) => {
+		const relativePath = external_node_path_.relative(directory, filePath).replaceAll(external_node_path_.sep, "/");
+		switch ((biome.workspace?.fileFeatures?.({
+			features: ["format"],
+			ignoreKind: "ancestors",
+			path: relativePath,
+			projectKey
+		}))?.featuresSupported.format) {
+			case "fileNotSupported": return { unsupported: true };
+			case "ignored": return { formatted: text };
+		}
+		const { content, diagnostics } = biome.formatContent(projectKey, text, { filePath: relativePath });
+		return diagnostics.length ? { error: new Error(diagnostics.map(({ description }) => description).join("\n")) } : { formatted: content };
+	};
 }
-
-
-;// CONCATENATED MODULE: ./node_modules/.pnpm/formatly@0.4.0/node_modules/formatly/lib/formatters/runPrettier.js
-
-
-
-
-const runPrettier = async ({ cwd, patterns }) => {
-  const require2 = (0,external_node_module_namespaceObject.createRequire)(external_node_path_.join(cwd, "index.js"));
-  const prettierCli = wrapSafe(
-    () => require2("prettier/internal/cli.mjs")
-  );
-  if (!prettierCli) {
-    return await runFormatterCommand("npx prettier --write", { cwd, patterns });
-  }
-  await prettierCli.run(["--log-level", "silent", "--write", ...patterns]);
-  return {
-    runner: "virtual"
-  };
+async function findConfiguration(cwd) {
+	let directory = external_node_path_.resolve(cwd);
+	while (true) {
+		for (const fileName of biomeConfigFileNames) {
+			const text = await promises_.readFile(external_node_path_.join(directory, fileName), "utf8").catch(() => void 0);
+			if (text !== void 0) return {
+				configuration: parseJsonc(text),
+				directory
+			};
+		}
+		const parent = external_node_path_.dirname(directory);
+		if (parent === directory) return;
+		directory = parent;
+	}
+}
+async function getInProcessFormatter(cwd) {
+	let inProcessFormatter = inProcessFormatters.get(cwd);
+	if (!inProcessFormatter) {
+		inProcessFormatter = createInProcessFormatter(cwd).catch(() => void 0);
+		inProcessFormatters.set(cwd, inProcessFormatter);
+	}
+	return await inProcessFormatter;
+}
+function parseJsonc(text) {
+	return JSON.parse(text.replaceAll(/("(?:\\.|[^"\\])*")|\/\/[^\n]*|\/\*[\s\S]*?\*\/|,(?=\s*[}\]])/g, (_, string) => string ?? ""));
+}
+/**
+* Formats in-process with `@biomejs/js-api` when the project has it installed
+* along with a `@biomejs/wasm-nodejs` matching its `@biomejs/biome` version.
+* @see https://github.com/JoshuaKGoldberg/formatly/issues/633
+*/
+const formatTextBiome = async (options) => {
+	const format = commandOnlyExtensions.has(external_node_path_.extname(options.filePath)) ? void 0 : await getInProcessFormatter(options.cwd);
+	if (format) try {
+		return format(options.filePath, options.text);
+	} catch (error) {
+		const cause = error.stackTrace ?? error;
+		return { error: cause instanceof Error ? cause : new Error(String(cause)) };
+	}
+	const result = await runPackageFormatterTextCommand({
+		args: (filePath) => ["format", `--stdin-file-path=${filePath}`],
+		command: "biome",
+		packageName: "@biomejs/biome"
+	}, options);
+	return result.error && /^The content was not formatted because the formatter is currently disabled/m.test(result.error.message) ? { unsupported: true } : result;
 };
 
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/formatly@0.4.0/node_modules/formatly/lib/formatters/all.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/formatly@0.14.0/node_modules/formatly/dist/formatters/formatTextDeno.js
 
 
+
+// src/formatters/formatTextDeno.ts
+/**
+* Deno formats stdin knowing only the file's extension, not its path, so it
+* can't apply fmt.exclude there. Instead of reimplementing Deno's include and
+* exclude semantics, this asks Deno to check the file on disk, which reports
+* no target files for an excluded path.
+* @see https://github.com/JoshuaKGoldberg/formatly/issues/626
+*/
+async function isExcludedByDeno(options) {
+	try {
+		await promises_.access(options.filePath);
+	} catch {
+		return false;
+	}
+	return !!(await runFormatterTextCommand({
+		args: (filePath) => [
+			"fmt",
+			"--check",
+			filePath
+		],
+		command: "deno"
+	}, options)).error?.message.includes("No target files found");
+}
+const formatTextDeno = async (options) => {
+	const extension = external_node_path_.extname(options.filePath).slice(1);
+	if (!extension) return { unsupported: true };
+	const [excluded, result] = await Promise.all([isExcludedByDeno(options), runFormatterTextCommand({
+		args: () => [
+			"fmt",
+			"--ext",
+			extension,
+			"-"
+		],
+		command: "deno"
+	}, options)]);
+	if (result.error?.message.includes(`invalid value '${extension}' for '--ext`)) return { unsupported: true };
+	return excluded ? { formatted: options.text } : result;
+};
+
+
+;// CONCATENATED MODULE: ./node_modules/.pnpm/formatly@0.14.0/node_modules/formatly/dist/formatters/formatTextDprint.js
+
+
+
+
+// src/formatters/formatTextDprint.ts
+/**
+* @see https://github.com/dprint/dprint/blob/main/docs/editor-extension-development.md
+*/
+const editorServiceSchemaVersion = 5;
+const messageKinds = {
+	canFormat: 4,
+	canFormatResponse: 5,
+	error: 1,
+	formatFile: 6,
+	formatFileResponse: 7
+};
+const successBytes = Buffer.from([
+	255,
+	255,
+	255,
+	255
+]);
+const editorServices = /* @__PURE__ */ new Map();
+function encodeMessage(id, kind, body) {
+	return Buffer.concat([
+		encodeU32(id),
+		encodeU32(kind),
+		encodeU32(body.length),
+		body,
+		successBytes
+	]);
+}
+function encodeString(value) {
+	const buffer = Buffer.from(value);
+	return Buffer.concat([encodeU32(buffer.length), buffer]);
+}
+function encodeU32(value) {
+	const buffer = Buffer.alloc(4);
+	buffer.writeUInt32BE(value);
+	return buffer;
+}
+async function getEditorService(cwd) {
+	let editorService = editorServices.get(cwd);
+	if (!editorService) {
+		editorService = startEditorService(cwd);
+		editorServices.set(cwd, editorService);
+	}
+	return await editorService;
+}
+async function startEditorService(cwd) {
+	const info = await resolvePackageCommand({ command: "dprint" }, ["editor-info"], cwd);
+	const output = await spawnOutput(info, cwd);
+	if (output.error || output.code !== 0) return;
+	try {
+		const { schemaVersion } = JSON.parse(output.stdout);
+		if (schemaVersion !== editorServiceSchemaVersion) return;
+	} catch {
+		return;
+	}
+	const { args, command } = await resolvePackageCommand({ command: "dprint" }, [
+		"editor-service",
+		"--parent-pid",
+		String(process.pid)
+	], cwd);
+	const child = spawnCommand(command, args, {
+		cwd,
+		stdio: [
+			"pipe",
+			"pipe",
+			"ignore"
+		]
+	});
+	const pending = /* @__PURE__ */ new Map();
+	let buffer = Buffer.alloc(0);
+	let nextId = 0;
+	function updateRef() {
+		for (const handle of [
+			child,
+			child.stdin,
+			child.stdout
+		]) if (pending.size) handle.ref();
+		else handle.unref();
+	}
+	function stop(error) {
+		editorServices.delete(cwd);
+		for (const { reject } of pending.values()) reject(error);
+		pending.clear();
+	}
+	function handleMessage(kind, body) {
+		if (kind !== messageKinds.canFormatResponse && kind !== messageKinds.error && kind !== messageKinds.formatFileResponse) return;
+		const requestId = body.readUInt32BE(0);
+		const request = pending.get(requestId);
+		if (!request) return;
+		pending.delete(requestId);
+		updateRef();
+		request.resolve({
+			body,
+			kind
+		});
+	}
+	async function request(kind, body) {
+		return await new Promise((resolve, reject) => {
+			const id = nextId++;
+			pending.set(id, {
+				reject,
+				resolve
+			});
+			updateRef();
+			child.stdin.write(encodeMessage(id, kind, body));
+		});
+	}
+	child.on("error", stop);
+	child.on("exit", (code) => {
+		stop(/* @__PURE__ */ new Error(`dprint editor-service exited with code ${String(code)}.`));
+	});
+	child.stdin.on("error", () => void 0);
+	child.stdout.on("data", (data) => {
+		buffer = Buffer.concat([buffer, data]);
+		while (buffer.length >= 12) {
+			const bodyLength = buffer.readUInt32BE(8);
+			const messageLength = 12 + bodyLength + successBytes.length;
+			if (buffer.length < messageLength) return;
+			handleMessage(buffer.readUInt32BE(4), buffer.subarray(12, 12 + bodyLength));
+			buffer = buffer.subarray(messageLength);
+		}
+	});
+	updateRef();
+	const realCwd = await promises_.realpath(cwd).catch(() => external_node_path_.resolve(cwd));
+	return async ({ filePath: rawFilePath, text }) => {
+		const filePath = external_node_path_.join(realCwd, external_node_path_.relative(cwd, rawFilePath));
+		if (!(await request(messageKinds.canFormat, encodeString(filePath))).body.readUInt32BE(4)) return { formatted: text };
+		const textBuffer = Buffer.from(text);
+		const response = await request(messageKinds.formatFile, Buffer.concat([
+			encodeString(filePath),
+			encodeU32(0),
+			encodeU32(textBuffer.length),
+			encodeString(""),
+			encodeString(textBuffer)
+		]));
+		if (response.kind === messageKinds.error) return { error: new Error(response.body.subarray(8).toString()) };
+		return { formatted: response.body.readUInt32BE(4) ? response.body.subarray(12).toString() : text };
+	};
+}
+/**
+* Formats through a long-lived dprint editor-service process per cwd, so each
+* file doesn't spawn its own dprint process.
+* @see https://github.com/JoshuaKGoldberg/formatly/issues/632
+*/
+const formatTextDprint = async (options) => {
+	const editorService = await getEditorService(options.cwd);
+	if (editorService) try {
+		return await editorService(options);
+	} catch (error) {
+		return { error };
+	}
+	return await runPackageFormatterTextCommand({
+		args: (filePath) => [
+			"fmt",
+			"--stdin",
+			filePath
+		],
+		command: "dprint"
+	}, options);
+};
+
+
+;// CONCATENATED MODULE: ./node_modules/.pnpm/formatly@0.14.0/node_modules/formatly/dist/formatters/formatTextOxfmt.js
+
+// src/formatters/formatTextOxfmt.ts
+const formatTextOxfmt = async (options) => {
+	const result = await runPackageFormatterTextCommand({
+		args: (filePath) => ["--stdin-filepath", filePath],
+		command: "oxfmt"
+	}, options);
+	return result.error && /^Unsupported file type for stdin-filepath/m.test(result.error.message) ? { unsupported: true } : result;
+};
+
+
+;// CONCATENATED MODULE: ./node_modules/.pnpm/formatly@0.14.0/node_modules/formatly/dist/formatters/formatTextPrettier.js
+
+
+
+
+// src/formatters/formatTextPrettier.ts
+function requirePrettier(cwd) {
+	const require = (0,external_node_module_namespaceObject.createRequire)(external_node_path_.resolve(cwd, "index.js"));
+	return wrapSafe(() => require("prettier"));
+}
+const formatTextPrettier = async (options) => {
+	const prettier = requirePrettier(options.cwd);
+	if (!prettier) {
+		const result = await runPackageFormatterTextCommand({
+			args: (filePath) => ["--stdin-filepath", filePath],
+			command: "prettier"
+		}, options);
+		return result.error && /^\[error\] No parser could be inferred/m.test(result.error.message) ? { unsupported: true } : result;
+	}
+	const { filePath, text } = options;
+	try {
+		const { ignored } = await prettier.getFileInfo(filePath, {
+			ignorePath: [external_node_path_.join(options.cwd, ".prettierignore"), external_node_path_.join(options.cwd, ".gitignore")],
+			resolveConfig: false
+		});
+		if (ignored) return { formatted: text };
+		const config = await prettier.resolveConfig(filePath, { editorconfig: true });
+		if (!(config?.parser ?? (await prettier.getFileInfo(filePath, {
+			ignorePath: [],
+			plugins: config?.plugins,
+			resolveConfig: false,
+			withNodeModules: true
+		})).inferredParser)) return { unsupported: true };
+		return { formatted: await prettier.format(text, {
+			...config,
+			filepath: filePath
+		}) };
+	} catch (error) {
+		return { error: error instanceof Error ? error : new Error(String(error)) };
+	}
+};
+
+
+;// CONCATENATED MODULE: ./node_modules/.pnpm/formatly@0.14.0/node_modules/formatly/dist/formatters/runPrettier.js
+
+
+
+
+
+// src/formatters/runPrettier.ts
+/**
+* Prettier 3.6 split internal/cli.mjs into internal/legacy-cli.mjs and
+* internal/experimental-cli.mjs. Only the legacy module exports run():
+* the experimental one reads process.argv and formats as a side effect of
+* being imported.
+* @see https://github.com/JoshuaKGoldberg/formatly/issues/574
+*/
+const prettierInternalCliModules = ["prettier/internal/legacy-cli.mjs", "prettier/internal/cli.mjs"];
+/**
+* Files Prettier has no parser for are skipped, as with patterns like "*".
+* @see https://github.com/JoshuaKGoldberg/formatly/issues/636
+*/
+const args = ["--write", "--ignore-unknown"];
+function requirePrettierInternalCli(cwd) {
+	const require = (0,external_node_module_namespaceObject.createRequire)(external_node_path_.resolve(cwd, "index.js"));
+	for (const moduleName of prettierInternalCliModules) {
+		const prettierCli = wrapSafe(() => require(moduleName));
+		if (prettierCli) return prettierCli;
+	}
+}
+/**
+* Prettier's CLI reports failures by setting the global process.exitCode,
+* so in-process runs go one at a time to keep their exit codes apart.
+*/
+const runPrettierCli = limitConcurrency(async (prettierCli, rawArguments) => {
+	const previousExitCode = process.exitCode;
+	process.exitCode = void 0;
+	try {
+		await prettierCli.run(rawArguments);
+		return readExitCode();
+	} finally {
+		process.exitCode = previousExitCode;
+	}
+}, 1);
+function readExitCode() {
+	return Number(process.exitCode ?? 0);
+}
+const runPrettier = async ({ cwd, dryRun, patterns }) => {
+	const prettierCli = external_node_path_.resolve(cwd) === process.cwd() ? requirePrettierInternalCli(cwd) : void 0;
+	if (!prettierCli) return await runPackageFormatterCommand({
+		args,
+		command: "prettier"
+	}, {
+		cwd,
+		dryRun,
+		patterns
+	});
+	if (dryRun) return {
+		args: [...args, ...patterns],
+		command: "prettier",
+		runner: "dry-run"
+	};
+	return {
+		code: await runPrettierCli(prettierCli, [
+			"--log-level",
+			"warn",
+			...args,
+			...patterns
+		]),
+		runner: "virtual"
+	};
+};
+
+
+// EXTERNAL MODULE: external "node:util"
+var external_node_util_ = __nccwpck_require__(7975);
+;// CONCATENATED MODULE: ./node_modules/.pnpm/formatly@0.14.0/node_modules/formatly/dist/formatters/all.js
+
+
+
+
+
+
+
+
+// src/formatters/all.ts
+function parseLines({ stdout }) {
+	return stdout.split("\n").map((line) => line.trim()).filter(Boolean);
+}
 const formatters = [
-  {
-    name: "biome",
-    runner: createRunCommand("npx @biomejs/biome format --write"),
-    testers: {
-      configFile: /biome\.json/,
-      script: /biome\s+format/
-    }
-  },
-  {
-    name: "deno",
-    runner: createRunCommand("deno fmt"),
-    testers: {
-      configFile: /deno\.json/,
-      script: /deno/
-    }
-  },
-  {
-    name: "dprint",
-    runner: createRunCommand("npx dprint fmt"),
-    testers: {
-      configFile: /dprint\.json/,
-      script: /dprint/
-    }
-  },
-  {
-    name: "oxfmt",
-    runner: createRunCommand("npx oxfmt"),
-    testers: {
-      configFile: /^(?:\.oxfmtrc\.(?:json|jsonc)|oxfmt\.config\.(?:mts|ts))$/,
-      script: /oxfmt/
-    }
-  },
-  {
-    name: "prettier",
-    runner: runPrettier,
-    testers: {
-      configFile: /prettier(?:rc|\.)/,
-      packageKey: "prettier",
-      script: /prettier/
-    }
-  }
+	{
+		checker: createCheckPackageCommand({
+			args: (filePaths) => [
+				"format",
+				"--no-errors-on-unmatched",
+				"--reporter=github",
+				...filePaths
+			],
+			command: "biome",
+			packageName: "@biomejs/biome",
+			parse: ({ stdout }) => Array.from(stdout.matchAll(/^::error title=format,file=([^,]+),/gm), ([, filePath]) => decodeURIComponent(filePath)),
+			parseFailures: ({ stdout }) => Array.from(stdout.matchAll(/^::error title=(?!format,)[^,]+,file=([^,]+),[^:]*::(.*)$/gm), ([, filePath, message]) => `${decodeURIComponent(filePath)}: ${message}`)
+		}),
+		formatText: formatTextBiome,
+		name: "biome",
+		runner: createRunPackageCommand({
+			args: [
+				"format",
+				"--no-errors-on-unmatched",
+				"--write"
+			],
+			command: "biome",
+			packageName: "@biomejs/biome"
+		}),
+		testers: {
+			configFile: /^\.?biome\.jsonc?$/,
+			formatScript: /(?<![\w-])biome\s+(?:check|ci|format)\b/,
+			script: /(?<![\w-])biome(?![\w-])/
+		}
+	},
+	{
+		checker: createCheckCommand({
+			args: (filePaths) => [
+				"fmt",
+				"--check",
+				...filePaths
+			],
+			command: "deno",
+			parse: ({ stderr }) => Array.from((0,external_node_util_.stripVTControlCharacters)(stderr).matchAll(/^from (.+):$/gm), ([, filePath]) => filePath),
+			parseFailures: ({ stderr }) => Array.from((0,external_node_util_.stripVTControlCharacters)(stderr).matchAll(/^Error checking: (.+)\n[\t ]*(\S.*)$/gm), ([, filePath, message]) => `${filePath}: ${message}`)
+		}),
+		formatText: formatTextDeno,
+		name: "deno",
+		runner: createRunCommand({
+			args: ["fmt"],
+			command: "deno"
+		}),
+		testers: {
+			configFile: /^deno\.jsonc?$/,
+			formatScript: /(?<![\w-])deno\s+fmt\b/,
+			script: /(?<![\w-])deno(?![\w-])/
+		}
+	},
+	{
+		checker: createCheckPackageCommand({
+			args: (filePaths) => [
+				"check",
+				"--allow-no-files",
+				"--list-different",
+				...filePaths
+			],
+			command: "dprint",
+			differencesCode: 20,
+			parse: parseLines
+		}),
+		formatText: formatTextDprint,
+		name: "dprint",
+		runner: createRunPackageCommand({
+			args: ["fmt", "--allow-no-files"],
+			command: "dprint"
+		}),
+		testers: {
+			configFile: /^\.?dprint\.jsonc?$/,
+			formatScript: /(?<![\w-])dprint\s+(?:check|fmt)\b/,
+			script: /(?<![\w-])dprint(?![\w-])/
+		}
+	},
+	{
+		checker: createCheckPackageCommand({
+			args: (filePaths) => [
+				"--list-different",
+				"--no-error-on-unmatched-pattern",
+				...filePaths
+			],
+			command: "oxfmt",
+			parse: parseLines
+		}),
+		formatText: formatTextOxfmt,
+		name: "oxfmt",
+		runner: createRunPackageCommand({
+			args: ["--no-error-on-unmatched-pattern"],
+			command: "oxfmt"
+		}),
+		testers: {
+			configFile: /^(?:\.oxfmtrc\.(?:json|jsonc)|oxfmt\.config\.(?:mts|ts))$/,
+			formatScript: /(?<![\w-])oxfmt(?![\w-])/,
+			script: /(?<![\w-])oxfmt(?![\w-])/
+		}
+	},
+	{
+		checker: createCheckPackageCommand({
+			args: (filePaths) => [
+				"--ignore-unknown",
+				"--list-different",
+				...filePaths
+			],
+			command: "prettier",
+			parse: parseLines
+		}),
+		formatText: formatTextPrettier,
+		name: "prettier",
+		runner: runPrettier,
+		testers: {
+			configFile: /^(?:\.prettierrc(?:\.(?:json5?|toml|ya?ml|[cm]?[jt]s))?|prettier\.config\.[cm]?[jt]s)$/,
+			formatScript: /(?<![\w-])prettier(?![\w-])/,
+			packageKey: "prettier",
+			script: /(?<![\w-])prettier(?![\w-])/
+		}
+	}
 ];
 
 
@@ -29752,11 +31266,6 @@ const esm_walkUp = function* (path) {
     }
 };
 //# sourceMappingURL=index.js.map
-// EXTERNAL MODULE: external "node:fs/promises"
-var promises_ = __nccwpck_require__(1455);
-var promises_default = /*#__PURE__*/__nccwpck_require__.n(promises_);
-;// CONCATENATED MODULE: external "node:fs"
-const external_node_fs_namespaceObject = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("node:fs");
 ;// CONCATENATED MODULE: ./node_modules/.pnpm/fd-package-json@2.0.0/node_modules/fd-package-json/lib/main.js
 
 
@@ -29861,71 +31370,108 @@ function findPackageSync(cwd) {
     }
 }
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/formatly@0.4.0/node_modules/formatly/lib/resolveFormatter.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/formatly@0.14.0/node_modules/formatly/dist/resolveFormatter.js
 
 
 
-async function resolveFormatter(cwd = ".") {
-  const children = await promises_.readdir(cwd);
-  for (const child of children) {
-    for (const formatter of formatters) {
-      if (formatter.testers.configFile.test(child)) {
-        return formatter;
-      }
-    }
-  }
-  const packageData = await findPackage(cwd);
-  if (!packageData) {
-    return void 0;
-  }
-  const { scripts = {}, ...otherKeys } = packageData;
-  for (const script of Object.values(scripts)) {
-    for (const formatter of formatters) {
-      if (formatter.testers.script.test(script)) {
-        return formatter;
-      }
-    }
-  }
-  for (const formatter of formatters) {
-    if ("packageKey" in formatter.testers && formatter.testers.packageKey in otherKeys) {
-      return formatter;
-    }
-  }
-  return void 0;
+
+// src/resolveFormatter.ts
+async function resolveFormatter(cwd = ".", options = {}) {
+	const orderedFormatters = orderFormatters(options.order);
+	for (const directory of walkUpDirectories(cwd, options)) {
+		const children = await readDirectory(directory);
+		for (const formatter of orderedFormatters) for (const child of children) if (formatter.testers.configFile.test(child)) return formatter;
+	}
+	const packageData = await findPackage(cwd);
+	if (!packageData) return;
+	const { scripts = {}, ...otherKeys } = packageData;
+	for (const tester of ["formatScript", "script"]) for (const formatter of orderedFormatters) for (const script of Object.values(scripts)) if (formatter.testers[tester].test(script)) return formatter;
+	for (const formatter of orderedFormatters) if ("packageKey" in formatter.testers && formatter.testers.packageKey in otherKeys) return formatter;
+}
+function createStopDirectoryMatcher(stopDirectory) {
+	if (typeof stopDirectory !== "string") return stopDirectory;
+	const resolved = external_node_path_.resolve(stopDirectory);
+	return (currentDirectory) => currentDirectory === resolved;
+}
+function orderFormatters(order = []) {
+	const seen = /* @__PURE__ */ new Set();
+	const preferred = order.map((name) => {
+		const formatter = formatters.find((formatter) => formatter.name === name);
+		if (!formatter) throw new Error(`Unknown formatter name in order: ${name}. Known formatters are ${formatters.map((formatter) => formatter.name).join(", ")}.`);
+		if (seen.has(name)) throw new Error(`Duplicate formatter name in order: ${name}.`);
+		seen.add(name);
+		return formatter;
+	});
+	return [.../* @__PURE__ */ new Set([...preferred, ...formatters])];
+}
+async function readDirectory(directory) {
+	try {
+		return await promises_.readdir(directory);
+	} catch (error) {
+		throw new Error(`Could not read directory searching for a formatter config file: ${external_node_path_.resolve(directory)}.`, { cause: error });
+	}
+}
+function* walkUpDirectories(cwd, { stopDirectory }) {
+	if (stopDirectory === void 0) {
+		yield cwd;
+		return;
+	}
+	const isStopDirectory = createStopDirectoryMatcher(stopDirectory);
+	let currentDirectory = external_node_path_.resolve(cwd);
+	while (true) {
+		const parentDirectory = external_node_path_.dirname(currentDirectory);
+		const matched = isStopDirectory(currentDirectory);
+		if (!matched && parentDirectory === currentDirectory) throw new Error(`Reached the file system root searching up from ${external_node_path_.resolve(cwd)} without matching stopDirectory.`);
+		yield currentDirectory;
+		if (matched) return;
+		currentDirectory = parentDirectory;
+	}
 }
 
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/formatly@0.4.0/node_modules/formatly/lib/formatly.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/formatly@0.14.0/node_modules/formatly/dist/selectFormatter.js
 
 
+// src/selectFormatter.ts
+async function selectFormatter(cwd, { formatter, order, stopDirectory }) {
+	if (!formatter) return await resolveFormatter(cwd, {
+		order,
+		stopDirectory
+	});
+	const found = formatters.find((f) => f.name === formatter);
+	if (!found) throw new Error(`Unknown formatter name: ${formatter}. Known formatters are ${formatters.map((formatter) => formatter.name).join(", ")}.`);
+	return found;
+}
+
+
+;// CONCATENATED MODULE: ./node_modules/.pnpm/formatly@0.14.0/node_modules/formatly/dist/formatly.js
+
+// src/formatly.ts
 async function formatly(patterns, options = {}) {
-  if (!patterns.join("").trim()) {
-    return {
-      message: "No file patterns were provided to formatly.",
-      ran: false
-    };
-  }
-  const { cwd = process.cwd() } = options;
-  const formatter = options.formatter ? formatters.find((f) => f.name === options.formatter) : await resolveFormatter(cwd);
-  if (!formatter) {
-    return { message: "Could not detect a reporter.", ran: false };
-  }
-  return {
-    formatter,
-    ran: true,
-    result: await formatter.runner({ cwd, patterns })
-  };
+	if (!patterns.join("").trim()) return {
+		message: "No file patterns were provided to formatly.",
+		ran: false
+	};
+	const { cwd = process.cwd(), dryRun } = options;
+	const formatter = await selectFormatter(cwd, options);
+	if (!formatter) return {
+		message: "Could not detect a formatter.",
+		ran: false
+	};
+	return {
+		formatter,
+		ran: true,
+		result: await formatter.runner({
+			cwd,
+			dryRun,
+			patterns
+		})
+	};
 }
 
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/formatly@0.4.0/node_modules/formatly/lib/index.js
-
-
-
-
-
-// EXTERNAL MODULE: ./src/git/repository.ts + 2 modules
-var repository = __nccwpck_require__(6350);
+// EXTERNAL MODULE: ./src/git/repository.ts + 1 modules
+var repository = __nccwpck_require__(6944);
 // EXTERNAL MODULE: ./src/meta.ts
 var src_meta = __nccwpck_require__(4921);
 // EXTERNAL MODULE: ./src/paths.ts
@@ -29939,7 +31485,7 @@ var paths = __nccwpck_require__(3094);
 
 
 
-async function detect({ baseSha, cwd, files, headSha, outputDirectory, pullRequestNumber, }) {
+async function detect_detect({ baseSha, cwd, files, headSha, outputDirectory, pullRequestNumber, }) {
     const requested = files ?? (baseSha ? await (0,repository/* getChangedFiles */.cL)({ baseSha, cwd }) : []);
     const excludedWorkflowFiles = requested.filter((file) => file.startsWith(paths/* workflowsDirectory */.MT)).length;
     const formattable = requested.filter((file) => (0,paths/* isFormattablePath */.F0)(file) && (0,external_node_fs_namespaceObject.existsSync)(external_node_path_default().join(cwd, file)));
@@ -29999,9 +31545,9 @@ async function detect({ baseSha, cwd, files, headSha, outputDirectory, pullReque
 async function write({ outputDirectory, patch, ...meta }) {
     const metaPath = external_node_path_default().join(outputDirectory, src_meta/* metaFileName */.v7);
     const patchPath = external_node_path_default().join(outputDirectory, src_meta/* patchFileName */.QV);
-    await promises_default().mkdir(outputDirectory, { recursive: true });
-    await promises_default().writeFile(metaPath, JSON.stringify(meta, null, 2));
-    await promises_default().writeFile(patchPath, patch);
+    await external_node_fs_promises_default().mkdir(outputDirectory, { recursive: true });
+    await external_node_fs_promises_default().writeFile(metaPath, JSON.stringify(meta, null, 2));
+    await external_node_fs_promises_default().writeFile(patchPath, patch);
     core/* info */.pq(`Wrote ${metaPath} and ${patchPath}.`);
     return { meta, metaPath, patchPath };
 }
@@ -30018,8 +31564,8 @@ __nccwpck_require__.d(__webpack_exports__, {
   x: () => (/* binding */ offer)
 });
 
-// EXTERNAL MODULE: ./node_modules/.pnpm/@actions+core@3.0.1/node_modules/@actions/core/lib/core.js + 16 modules
-var core = __nccwpck_require__(1609);
+// EXTERNAL MODULE: ./node_modules/.pnpm/@actions+core@3.0.1/node_modules/@actions/core/lib/core.js + 17 modules
+var core = __nccwpck_require__(6352);
 // EXTERNAL MODULE: ./src/comments/markers.ts
 var markers = __nccwpck_require__(7930);
 ;// CONCATENATED MODULE: ./src/comments/renderOffer.ts
@@ -30138,8 +31684,8 @@ __nccwpck_require__.d(__webpack_exports__, {
   h: () => (/* binding */ resolve)
 });
 
-// EXTERNAL MODULE: ./node_modules/.pnpm/@actions+core@3.0.1/node_modules/@actions/core/lib/core.js + 16 modules
-var core = __nccwpck_require__(1609);
+// EXTERNAL MODULE: ./node_modules/.pnpm/@actions+core@3.0.1/node_modules/@actions/core/lib/core.js + 17 modules
+var core = __nccwpck_require__(6352);
 // EXTERNAL MODULE: ./src/comments/markers.ts
 var markers = __nccwpck_require__(7930);
 // EXTERNAL MODULE: ./src/comments/renderStatus.ts
@@ -30310,13 +31856,6 @@ module.exports = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("assert");
 
 /***/ }),
 
-/***/ 5317:
-/***/ ((module) => {
-
-module.exports = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("child_process");
-
-/***/ }),
-
 /***/ 4434:
 /***/ ((module) => {
 
@@ -30370,6 +31909,13 @@ module.exports = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("node:async_h
 /***/ ((module) => {
 
 module.exports = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("node:buffer");
+
+/***/ }),
+
+/***/ 1421:
+/***/ ((module) => {
+
+module.exports = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("node:child_process");
 
 /***/ }),
 
@@ -30548,7 +32094,7 @@ module.exports = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("util");
 
 /***/ }),
 
-/***/ 1609:
+/***/ 6352:
 /***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __nccwpck_require__) => {
 
 
@@ -32001,8 +33547,8 @@ function toPlatformPath(pth) {
 var external_string_decoder_ = __nccwpck_require__(3193);
 // EXTERNAL MODULE: external "events"
 var external_events_ = __nccwpck_require__(4434);
-// EXTERNAL MODULE: external "child_process"
-var external_child_process_ = __nccwpck_require__(5317);
+;// CONCATENATED MODULE: external "child_process"
+const external_child_process_namespaceObject = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("child_process");
 // EXTERNAL MODULE: external "assert"
 var external_assert_ = __nccwpck_require__(2613);
 ;// CONCATENATED MODULE: ./node_modules/.pnpm/@actions+io@3.0.2/node_modules/@actions/io/lib/io-util.js
@@ -32844,7 +34390,7 @@ class ToolRunner extends external_events_.EventEmitter {
                     return reject(new Error(`The cwd: ${this.options.cwd} does not exist!`));
                 }
                 const fileName = this._getSpawnFileName();
-                const cp = external_child_process_.spawn(fileName, this._getSpawnArgs(optionsNonNull), this._getSpawnOptions(this.options, fileName));
+                const cp = external_child_process_namespaceObject.spawn(fileName, this._getSpawnArgs(optionsNonNull), this._getSpawnOptions(this.options, fileName));
                 let stdbuffer = '';
                 if (cp.stdout) {
                     cp.stdout.on('data', (data) => {
