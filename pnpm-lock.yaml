@@ -192,8 +192,8 @@ importers:
         specifier: ^9.1.1
         version: 9.1.1
       formatly:
-        specifier: ^0.14.0
-        version: 0.14.1
+        specifier: ^0.16.0
+        version: 0.16.2
     devDependencies:
       '@eslint-community/eslint-plugin-eslint-comments':
         specifier: 4.8.1
@@ -2372,6 +2372,11 @@ packages:
     engines: {node: ^20.12.0 || >=22}
     hasBin: true
 
+  formatly@0.16.2:
+    resolution: {integrity: sha512-poF6pXbu+AbfESddnMrxOdcJwWBO9f0r/u18JMwhn5wCMUcQyYpIssT+jWaYzcqDOGdLaHkJX2GtGWM3cVkfPA==}
+    engines: {node: ^20.12.0 || >=22}
+    hasBin: true
+
   fsevents@2.3.3:
     resolution: {integrity: sha512-5xoDfX+fL7faATnagmWPpbFtwh/R77WmMMqqHGS65C3vvB0YHrgF+B1YmZ3441tMj5n63k0212XNoJwzlhffQw==}
     engines: {node: ^8.16.0 || ^10.6.0 || >=11.0.0}
@@ -3230,6 +3235,10 @@ packages:
 
   parse-standard-args@0.6.0:
     resolution: {integrity: sha512-2fFKoQGwUKj78wdv8hIR3xGXVMqDW6hwdLts7rZXn5dcpmFu1VAYAqDYOYutcDyRR6EFhFWk51UpZJ1PiO6U/A==}
+    engines: {node: '>=18.7.0'}
+
+  parse-standard-args@0.7.0:
+    resolution: {integrity: sha512-I5UrmrRg3xjvHrQDGlDM8iwV8+azmQYOK4+Bx5Kw8TRLHb1KBR8hTRWdhb2yk3qk3uHTVebQKvulvN+GN8U3qA==}
     engines: {node: '>=18.7.0'}
 
   parse-statements@1.0.11:
@@ -6100,6 +6109,14 @@ snapshots:
       tinyexec: 1.6.0
       zod: 4.6.7
 
+  formatly@0.16.2:
+    dependencies:
+      fd-package-json: 2.0.0
+      package-manager-detector: 1.10.0
+      parse-standard-args: 0.7.0
+      tinyexec: 1.6.0
+      zod: 4.6.7
+
   fsevents@2.3.3:
     optional: true
 
@@ -7149,6 +7166,10 @@ snapshots:
       protocols: 2.0.3
 
   parse-standard-args@0.6.0:
+    dependencies:
+      '@standard-schema/spec': 1.1.0
+
+  parse-standard-args@0.7.0:
     dependencies:
       '@standard-schema/spec': 1.1.0
 
